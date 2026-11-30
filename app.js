@@ -18,7 +18,8 @@ window.addEventListener("message",async event=>{
  }
 });
 async function playCyber(){
- const win=window.open("https://femex8086.github.io/Cyber-Escape-Digital-IQ-2026/?portal=1","_blank");
+ const launchUrl="https://femex8086.github.io/Cyber-Escape-Digital-IQ-2026/?portal=1&portal_origin="+encodeURIComponent(location.origin);
+ const win=window.open(launchUrl,"DIQ_CYBER_ESCAPE");
  if(!win){alert("Please allow pop-ups for the Student Portal and try again.");return}
  cyberWindow=win;cyberSession=null;cyberReady=false;
  try{
