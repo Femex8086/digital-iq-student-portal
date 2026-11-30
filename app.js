@@ -6,8 +6,27 @@ async function login(e){e.preventDefault();$("loginError").textContent="";const 
 async function dashboard(){if(!state.student)state.student=(await api("me")).student;show("dashboard");$("studentName").textContent=state.student.full_name;$("studentMeta").textContent=[state.student.department,state.student.year].filter(Boolean).join(" · ");$("studentReg").textContent=state.student.registration_id;await Promise.all([loadScores(),loadBoard("cyber_escape"),loadBoard("word_deduction")])}
 async function loadScores(){const d=await api("my_scores"),m=Object.fromEntries(d.scores.map(x=>[x.game_code,x.best_score]));$("cyberBest").textContent=m.cyber_escape??"—";$("wordBest").textContent=m.word_deduction??"—"}
 async function loadBoard(g){const box=$(g==="cyber_escape"?"cyberBoard":"wordBoard");box.innerHTML='<p class="muted">Loading…</p>';try{const d=await api("leaderboard",{game_code:g});box.innerHTML=d.rows.length?d.rows.map((r,i)=>'<div class="leader-row"><span class="rank">#'+(i+1)+'</span><span class="player">'+esc(r.student_name)+'<small>'+esc([r.department,r.year].filter(Boolean).join(" · "))+'</small></span><strong>'+Number(r.best_score).toLocaleString("en-IN")+'</strong></div>').join(""):'<p class="empty">No scores yet. Be the first to play!</p>'}catch(e){box.innerHTML='<p class="empty">'+esc(e.message)+'</p>'}}
-async function playCyber(){try{const d=await api("start_game",{game_code:"cyber_escape"});sessionStorage.setItem("diq_cyber_run",JSON.stringify({id:d.game_session_id,token:state.token}));window.open("https://femex8086.github.io/Cyber-Escape-Digital-IQ-2026/?portal=1","_blank","noopener")}catch(e){alert(e.message)}}
-async function submitCyberScore(score){const run=JSON.parse(sessionStorage.getItem("diq_cyber_run")||"null");if(!run?.id)throw Error("No active game session. Open Cyber Escape from the student portal.");const headers={"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+run.token},resp=await fetch(API,{method:"POST",headers,body:JSON.stringify({action:"submit_score",game_session_id:run.id,score:Number(score)})}),d=await resp.json();if(!resp.ok||!d.ok)throw Error(d.error||"Score was not saved");sessionStorage.removeItem("diq_cyber_run");if(state.token===run.token)await Promise.all([loadScores(),loadBoard("cyber_escape")]);return d}
+const CYBER_GAME_ORIGIN="https://femex8086.github.io";
+let cyberWindow=null,cyberSession=null,cyberReady=false;
+window.addEventListener("message",async event=>{
+ if(event.origin!==CYBER_GAME_ORIGIN||event.source!==cyberWindow)return;
+ if(event.data?.type==="DIQ_GAME_READY"){
+  cyberReady=true;
+  if(cyberSession)cyberWindow.postMessage({type:"DIQ_PORTAL_SESSION",session:cyberSession},CYBER_GAME_ORIGIN);
+ }else if(event.data?.type==="DIQ_SCORE_SAVED"){
+  try{await Promise.all([loadScores(),loadBoard("cyber_escape")])}catch(e){console.error("Leaderboard refresh failed",e)}
+ }
+});
+async function playCyber(){
+ const win=window.open("https://femex8086.github.io/Cyber-Escape-Digital-IQ-2026/?portal=1","_blank");
+ if(!win){alert("Please allow pop-ups for the Student Portal and try again.");return}
+ cyberWindow=win;cyberSession=null;cyberReady=false;
+ try{
+  const d=await api("start_game",{game_code:"cyber_escape"});
+  cyberSession={id:d.game_session_id,token:state.token};
+  if(cyberReady&&cyberWindow&&!cyberWindow.closed)cyberWindow.postMessage({type:"DIQ_PORTAL_SESSION",session:cyberSession},CYBER_GAME_ORIGIN);
+ }catch(e){win.close();cyberWindow=null;alert(e.message)}
+}
 const WORDS=["ARRAY","BINARY","CACHE","CHIPS","CLASS","CLOUD","CODEX","DEBUG","DISKS","DRIVE","EMAIL","ERROR","FILES","GRAPH","INPUT","LOGIN","LOGIC","MACRO","MOUSE","PIXEL","PRINT","QUERY","QUEUE","ROBOT","SCALE","SCOPE","SHELL","STACK","TABLE","TOKEN","TRACE","VALUE"];
 function renderWord(){const w=state.word;let html="";for(let r=0;r<6;r++){html+='<div class="word-row">';for(let c=0;c<5;c++){const g=w.guesses[r]||"",ch=g[c]||(r===w.row?w.guess[c]||"":"");let cls="";if(g.length===5)cls=ch===w.answer[c]?"correct":w.answer.includes(ch)?"present":"absent";html+='<div class="tile '+cls+'">'+esc(ch)+'</div>'}html+="</div>"}$("wordGrid").innerHTML=html;const rows=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];$("keyboard").innerHTML=rows.map(row=>'<div class="key-row">'+[...row].map(k=>'<button class="key" data-key="'+k+'">'+k+"</button>").join("")+'</div>').join("")+'<div class="key-row"><button class="key wide" data-key="ENTER">ENTER</button><button class="key wide" data-key="BACK">⌫</button></div>'}
 async function newWord(){state.word={answer:WORDS[Math.floor(Math.random()*WORDS.length)],row:0,guess:"",guesses:[],done:false,sessionId:null};$("wordModal").classList.remove("hidden");$("newWord").classList.add("hidden");$("wordMessage").textContent="";renderWord();try{state.word.sessionId=(await api("start_game",{game_code:"word_deduction"})).game_session_id}catch(e){$("wordMessage").textContent=e.message}}
