@@ -3,3 +3,5 @@
 
 /* Disabled actions: visibly locked and non-interactive. */
 .primary:disabled,.primary:disabled:hover{background:#39465b;color:#8b9bb0;cursor:not-allowed;filter:none;transform:none;opacity:.78;box-shadow:none}
+
+.word-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 8px;padding:10px 12px;border:1px solid rgba(148,163,184,.22);border-radius:12px;background:rgba(15,23,42,.55)}#wordTimer{font-variant-numeric:tabular-nums;font-weight:800;color:#f8fafc}.hint-button{border:1px solid rgba(96,165,250,.45);background:rgba(37,99,235,.16);color:#bfdbfe;border-radius:9px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}.hint-button:disabled{opacity:.45;cursor:not-allowed}.hint-text{min-height:22px;margin:6px 0 12px;color:#fbbf24;font-size:.9rem;line-height:1.45}.primary:disabled,.primary:disabled:hover{background:#39465b;color:#8b9bb0;cursor:not-allowed;filter:none;transform:none;opacity:.78;box-shadow:none}
