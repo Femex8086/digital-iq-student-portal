@@ -3,7 +3,7 @@
 Responsive student portal with two games, individual best scores and separate leaderboards.
 
 - Cyber Escape: 3D endless runner
-- Word Deduction: five-letter computer words, six attempts and colour clues. Guess entry uses the device's native keyboard on phones; there is no custom on-screen keyboard.
+- Reaction Game: five signal rounds. Wait for the panel to turn green, then tap as quickly as possible. Early taps end the attempt. The average reaction time is converted into a score; higher scores mean faster reactions.
 
 ## Backend
 The portal uses the separate Supabase project `digital-iq-student-portal` and its `student-portal-api` Edge Function. The service-role key stays server-side.
@@ -15,4 +15,4 @@ The portal uses the separate Supabase project `digital-iq-student-portal` and it
 4. Connect Cloudflare Pages or GitHub Pages hosting.
 5. Client-submitted scores are not cheat-proof. Do not use them for prize adjudication until server-side gameplay validation is added.
 
-API actions: `sync_registration`, `login`, `me`, `logout`, `start_game`, `submit_score`, `my_scores`, `leaderboard`.
+API actions: `sync_registration`, `login`, `me`, `logout`, `start_game`, `submit_score`, `my_scores`, `leaderboard`. The existing Word Deduction backend game slot and attempt settings are retained internally for compatibility while the student-facing game is Reaction Game.
