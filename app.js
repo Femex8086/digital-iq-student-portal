@@ -95,7 +95,7 @@ function reactionPadTap(){
  const r=state.reaction;if(!r||r.done)return;
  if(r.phase==="waiting"){void finishReaction(false,false,true);return}
  if(r.phase!=="go")return;
- r.lastReaction=Math.max(0,Math.round(performance.now()-r.goAt));r.times.push(r.lastReaction);r.phase="result";
+ r.lastReaction=Math.max(0,Math.round(performance.now()-r.goAt));r.times.push(r.lastReaction);r.phase="result";renderReaction();
  if(r.times.length===REACTION_ROUNDS){void finishReaction(true,false,false);return}
  $("reactionMessage").textContent="Nice! "+r.lastReaction+" ms. Get ready for the next round.";
  renderReaction();
