@@ -3,7 +3,7 @@
 Responsive student portal with two games, individual best scores and separate leaderboards.
 
 - Cyber Escape: 3D endless runner
-- Word Deduction: five-letter computer words, six attempts and colour clues
+- Word Deduction: five-letter computer words, six attempts and colour clues. Guess entry uses the device's native keyboard on phones; there is no custom on-screen keyboard.
 
 ## Backend
 The portal uses the separate Supabase project `digital-iq-student-portal` and its `student-portal-api` Edge Function. The service-role key stays server-side.
