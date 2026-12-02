@@ -76,7 +76,7 @@ async function finishReaction(completed=false,timedOut=false,falseStart=false){
  // Existing portal score API ranks higher scores first. Successful five-round runs
  // are mapped above 600 points so legacy word-puzzle scores do not
  // appear as Reaction Game results.
- const score=completed&&r.times.length===REACTION_ROUNDS?Math.max(601,Math.round(2000-avg)):0;
+ const score=completed&&r.times.length===REACTION_ROUNDS?Math.max(601,Math.min(1000,Math.round(1000-avg/5))):0;
  $("reactionPad").className="reaction-pad result";
  $("reactionPad").disabled=true;
  $("reactionPad").textContent=completed?"TEST COMPLETE":"ATTEMPT ENDED";
