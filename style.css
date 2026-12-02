@@ -9,3 +9,19 @@
 .game-control{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px;margin:0 0 22px;border:1px solid rgba(148,163,184,.2);border-radius:18px;background:rgba(15,23,42,.48)}.game-control h2{font-size:1.2rem;margin:.2rem 0}.game-control .primary{min-width:190px}.game-control .primary.danger{background:#ef6464;color:#fff}@media(max-width:640px){.game-control{align-items:stretch;flex-direction:column}.game-control .primary{width:100%}}
 .game-switches{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}.game-switch{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--line,rgba(148,163,184,.2));border-radius:14px;background:rgba(15,23,42,.28)}.game-switch strong{display:block}.game-switch .muted{margin:5px 0 0;font-size:.84rem}.game-switch button{min-width:120px}.game-switch button.danger{background:#ef6464;color:#fff}@media(max-width:720px){.game-switches{grid-template-columns:1fr}.game-switch{align-items:flex-start;flex-direction:column}.game-switch button{width:100%}}
 .word-attempt-control{align-items:center;gap:24px}.attempt-setting{min-width:260px}.attempt-setting label{display:block;font-weight:650;margin-bottom:8px}.attempt-setting-row{display:flex;gap:10px}.attempt-setting-row input{width:90px;min-height:44px;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:10px;padding:8px 12px;background:rgba(15,23,42,.35);color:inherit}.attempt-setting .muted{font-size:.84rem;margin:8px 0 0}@media(max-width:720px){.word-attempt-control{align-items:stretch;flex-direction:column}.attempt-setting-row button{flex:1}}
+
+/* Word Deduction uses the device's native keyboard instead of an in-game keyboard. */
+.word-entry{display:grid;gap:9px;margin-top:14px;text-align:left}
+.word-entry>label{font-size:10px;font-weight:800;letter-spacing:.12em;color:#9fb1c9}
+.word-entry-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:stretch}
+.word-entry input{width:100%;min-width:0;min-height:48px;border:1px solid #52637b;border-radius:9px;background:#0b1728;color:#f8fafc;padding:0 14px;font:700 16px 'Space Grotesk',sans-serif;letter-spacing:.24em;text-transform:uppercase;outline:none}
+.word-entry input::placeholder{color:#66768e;letter-spacing:.12em;font-size:12px}
+.word-entry input:focus{border-color:#72e2d1;box-shadow:0 0 0 3px rgba(114,226,209,.13)}
+.word-entry input:disabled{opacity:.55;cursor:not-allowed}
+.word-entry-row .primary{width:auto;min-width:138px;margin:0;padding:0 15px;white-space:nowrap}
+.word-entry-hint{margin:0;color:#8295af;font-size:10px;line-height:1.5;text-align:center}
+@media(max-width:600px){
+ .word-entry-row{grid-template-columns:minmax(0,1fr)}
+ .word-entry input{min-height:52px;font-size:16px}
+ .word-entry-row .primary{width:100%;min-height:46px}
+}
